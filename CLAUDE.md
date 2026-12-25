@@ -1,17 +1,12 @@
 # Campfire - Project Context
 
-## Development Workflow
+## Working here
 
-Every non-trivial change follows this lifecycle. Do not skip steps.
+**General ways of working** (scope, planning, lifecycle, code, safety) are in the personal master, "Rishi's ways of working", and aren't repeated here. If it isn't already in your context, read it in `rsriram717/dante` at `docs/ways-of-working.md`, or tell me you can't. This file covers only what's specific to this repo, and wins where they differ.
 
-1. **Design** — Write a plan to `features/<feature-name>.md` covering what, why, and how. Call out open questions.
-2. **Implement** — Build against the plan. Keep commits focused.
-3. **Test** — Add or update tests in `tests/`. All 78+ tests must pass (`venv/bin/python -m pytest`). The pre-push hook enforces this automatically.
-4. **Document** — Update `README.md`, `CLAUDE.md`, and `memory/MEMORY.md` to reflect the change.
-5. **Clean up** — Delete `features/<feature-name>.md` (the commit history is the permanent record). Remove any dead code, stale files, or temporary scaffolding.
-6. **Push** — `git push` triggers the pre-push hook which runs the full test suite. Push only when green.
-
-For trivial fixes (typos, one-line bugs), steps 1 and 5 can be skipped.
+- Plans go in `features/<feature-name>.md`; delete them once shipped (the commit history is the permanent record).
+- Tests go in `tests/`: `venv/bin/python -m pytest`. The pre-push hook runs the full suite.
+- When documenting a change, update `memory/MEMORY.md` as well.
 
 ## What It Is
 AI-powered restaurant recommendation web app. Users input favorite restaurants → a two-stage pipeline (deterministic scoring + MMR selection) picks 3 candidates, then Claude Haiku writes personalized explanations, based on liked/disliked history, city, neighborhood, type filters, and two weighting sliders.
